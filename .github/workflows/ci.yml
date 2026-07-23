@@ -1,0 +1,39 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-smoke.txt
+      - name: Install smoke-test dependencies
+        run: python -m pip install -r requirements-smoke.txt
+      - name: Run unit tests
+        run: make test PYTHON=python
+      - name: Run miniature pipeline
+        run: make smoke PYTHON=python SMOKE_OUTPUT="$RUNNER_TEMP/synthetic_smoke.json"
+      - name: Validate result contract
+        run: |
+          python - "$RUNNER_TEMP/synthetic_smoke.json" <<'PY'
+          import json
+          import sys
+
+          result = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert result["kind"] == "synthetic-smoke-test"
+          assert result["scientific_use"] is False
+          assert result["protocol"]["voxel_mask_fit"] == "fit split only"
+          assert result["protocol"]["dose_scaling_fit"] == "fit split only"
+          assert len(result["metrics"]["roc_auc_folds"]) == 4
+          PY

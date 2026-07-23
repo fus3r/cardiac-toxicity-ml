@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic-smoke-test",
+  "scientific_use": false,
+  "warning": "Synthetic execution only; these metrics are not clinical results.",
+  "dataset": {
+    "name": "synthetic",
+    "samples": 48,
+    "registration": "not-applicable",
+    "status": "smoke-test-only"
+  },
+  "protocol": {
+    "outer_cv": "StratifiedGroupKFold",
+    "folds": 4,
+    "early_stopping_split": "stratified-and-group-disjoint",
+    "validation_fraction": 0.15,
+    "voxel_mask_fit": "fit split only",
+    "dose_scaling_fit": "fit split only",
+    "random_state": 42
+  },
+  "model": {
+    "architecture": "mlp",
+    "clinical_features": "clinical",
+    "loss": "bce",
+    "epochs_max": 1
+  },
+  "metrics": {
+    "roc_auc_folds": [
+      1.0,
+      0.90625,
+      1.0,
+      0.875
+    ],
+    "roc_auc_mean": 0.9453125,
+    "roc_auc_std": 0.05579240959799102,
+    "oof_roc_auc": 0.9453125,
+    "sensitivity_at_0_5": 1.0,
+    "specificity_at_0_5": 0.0625,
+    "folds": [
+      {
+        "fold": 1,
+        "fit_size": 30,
+        "validation_size": 6,
+        "test_size": 12,
+        "fit_event_rate": 0.3333333333333333,
+        "validation_event_rate": 0.3333333333333333,
+        "test_event_rate": 0.3333333333333333,
+        "dose_scale_p99": 1.8049551248550415,
+        "active_voxels": 125,
+        "roc_auc": 1.0
+      },
+      {
+        "fold": 2,
+        "fit_size": 30,
+        "validation_size": 6,
+        "test_size": 12,
+        "fit_event_rate": 0.3333333333333333,
+        "validation_event_rate": 0.3333333333333333,
+        "test_event_rate": 0.3333333333333333,
+        "dose_scale_p99": 1.8098993301391602,
+        "active_voxels": 125,
+        "roc_auc": 0.90625
+      },
+      {
+        "fold": 3,
+        "fit_size": 30,
+        "validation_size": 6,
+        "test_size": 12,
+        "fit_event_rate": 0.3333333333333333,
+        "validation_event_rate": 0.3333333333333333,
+        "test_event_rate": 0.3333333333333333,
+        "dose_scale_p99": 1.8099786043167114,
+        "active_voxels": 125,
+        "roc_auc": 1.0
+      },
+      {
+        "fold": 4,
+        "fit_size": 30,
+        "validation_size": 6,
+        "test_size": 12,
+        "fit_event_rate": 0.3333333333333333,
+        "validation_event_rate": 0.3333333333333333,
+        "test_event_rate": 0.3333333333333333,
+        "dose_scale_p99": 1.81113862991333,
+        "active_voxels": 125,
+        "roc_auc": 0.875
+      }
+    ]
+  },
+  "software": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "scikit_learn": "1.7.2",
+    "torch": "2.8.0"
+  }
+}
